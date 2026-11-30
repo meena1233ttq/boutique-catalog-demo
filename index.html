@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaranya Boutique | Handpicked Ethnic &amp; Custom Tailoring</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="top-strip">Custom Bridal Blouse Stitching &amp; Pan-India Shipping Available</div>
+
+  <header>
+    <div class="brand">AARANYA <span>BOUTIQUE</span></div>
+    <button type="button" class="cart-btn" id="openCartBtn">Shortlist (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge">New Festive &amp; Custom Collection</span>
+    <h1>Handcrafted Ethnic Wear &amp; Custom Tailoring</h1>
+    <p>Curated silk sarees, designer kurtis, and precision bridal blouse stitching—pick shades, check custom stitching rates, and send your shortlist on WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn btn-primary">Explore Collection</a>
+      <a href="#custom" class="btn btn-outline">Estimate &amp; Book Stitching</a>
+    </div>
+  </section>
+
+  <main class="container" id="collection">
+    <h2 class="section-title">Featured Collection</h2>
+    <p class="section-sub">Choose your preferred shade and size, tap any outfit for fabric details, or build your shortlist.</p>
+
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search sarees, kurtis, bridal..." />
+      <select id="sortSelect" class="sort-select">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button type="button" class="filter-btn active" data-cat="all">All Pieces</button>
+      <button type="button" class="filter-btn" data-cat="silk">Silk &amp; Festive</button>
+      <button type="button" class="filter-btn" data-cat="kurti">Kurtis &amp; Sets</button>
+      <button type="button" class="filter-btn" data-cat="bridal">Bridal &amp; Custom</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="container" style="padding-top: 8px;">
+    <div class="two-col">
+      <div class="info-card">
+        <h2 class="section-title">Client Love</h2>
+        <p class="section-sub">What local &amp; online shoppers say about us</p>
+        <div class="review-item">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Got my bridal Aari blouse stitched in 5 days—the fitting was exact on the very first trial."</p>
+          <small class="muted-note">— Kavya R., Bridal Client</small>
+        </div>
+        <div class="review-item">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Ordered two Chanderi kurti sets via WhatsApp shortlist. Fabric quality matched the photos."</p>
+          <small class="muted-note">— Meenakshi S., Regular Customer</small>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2 class="section-title">Visit Our Boutique</h2>
+        <p class="section-sub">Walk-ins &amp; custom measurement trials welcome</p>
+        <ul class="store-list">
+          <li><strong>Store Hours:</strong> Mon – Sat, 10:30 AM – 8:30 PM</li>
+          <li><strong>Location:</strong> 2nd Floor, Heritage Arcade, Main Market Road</li>
+          <li><strong>Custom Delivery:</strong> 4–7 working days for tailored blouses &amp; suits</li>
+          <li><strong>Instagram:</strong> @aaranyaboutique.studio</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="custom">
+    <h2 class="section-title">Custom Stitching Estimator &amp; Appointment</h2>
+    <p class="section-sub">Select your outfit style and delivery speed to preview estimated tailoring charges.</p>
+    <div class="booking-box">
+      <div class="estimator-bar">
+        <div class="est-field">
+          <label for="estStyle"><strong>Tailoring Style</strong></label>
+          <select id="estStyle">
+            <option value="850">Designer Lining Blouse (₹850)</option>
+            <option value="2400">Bridal Aari / Maggam Work Blouse (₹2,400)</option>
+            <option value="1350">Custom Anarkali / Salwar Suit (₹1,350)</option>
+            <option value="2900">Bridal Lehenga &amp; Blouse Set (₹2,900)</option>
+          </select>
+        </div>
+        <div class="est-field">
+          <label for="estSpeed"><strong>Delivery Timeline</strong></label>
+          <select id="estSpeed">
+            <option value="0">Standard (5–7 Days • +₹0)</option>
+            <option value="350">Express Festive (48–72 Hrs • +₹350)</option>
+          </select>
+        </div>
+        <div class="est-total-box">
+          <span>Estimated Tailoring Charge</span>
+          <strong id="estTotalText">₹850</strong>
+        </div>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <input type="text" id="custName" placeholder="Your Name" required />
+          <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number" required />
+          <input type="date" id="prefDate" required />
+        </div>
+        <textarea id="notes" rows="3" placeholder="Neck design, sleeve length, or fabric notes..."></textarea>
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary">Book Custom Fitting</button>
+        </div>
+        <div class="status-msg" id="bookingStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Aaranya Boutique</strong> • Handpicked Ethnic Wear &amp; Custom Tailoring</p>
+    <p class="footer-sub">Demo Showcase Website • Customizable for Any Local Boutique</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/919000000000?text=Hi%20Aaranya%20Boutique!%20I%20would%20like%20to%20enquire%20about%20your%20collection." target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+  <div class="modal-backdrop center" id="quickBackdrop">
+    <div class="quick-modal">
+      <img id="qvImg" src="" alt="" />
+      <div class="quick-body">
+        <span class="tag" id="qvTag"></span>
+        <h3 id="qvTitle" class="qv-title"></h3>
+        <p id="qvDesc" class="qv-desc"></p>
+        <p id="qvFabric" class="qv-fabric"></p>
+        <div class="qv-footer">
+          <span class="price" id="qvPrice"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="closeQuickBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <strong>Your Shortlisted Items</strong>
+          <button type="button" id="closeDrawerBtn" class="close-x">✕</button>
+        </div>
+        <div class="cart-items" id="cartList"></div>
+      </div>
+      <div>
+        <div class="drawer-total-row">
+          <span>Estimated Total:</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button type="button" class="btn btn-primary full-width" id="sendWaBtn">Send Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Added to shortlist</div>
+
+  <script src="app.js" defer></script>
+</body>
+  </html>
+  
