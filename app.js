@@ -1,4 +1,21 @@
 (function () {
+  function makeOutfitArtwork(title, subtitle, bg1, bg2, accent) {
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="' + bg1 + '"/>' +
+      '<stop offset="100%" stop-color="' + bg2 + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="600" height="420" fill="url(#g)"/>' +
+      '<circle cx="300" cy="155" r="88" fill="none" stroke="' + accent + '" stroke-width="3" opacity="0.45"/>' +
+      '<path d="M235 125 L365 125 L395 190 L355 205 L345 170 L345 315 L255 315 L255 170 L245 205 L205 190 Z" fill="' + accent + '" opacity="0.88"/>' +
+      '<path d="M255 235 Q300 265 345 235" fill="none" stroke="#fff7ed" stroke-width="4" stroke-dasharray="7 5"/>' +
+      '<text x="300" y="356" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#2b211e">' + title + '</text>' +
+      '<text x="300" y="384" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#5c4b45">' + subtitle + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
   const products = [
     {
       id: 1,
@@ -13,7 +30,7 @@
       ],
       desc: "Handwoven zari border with matching unstitched blouse piece.",
       fabric: "Pure Mulberry & Tissue Silk • Dry Clean Only • 6.2m with Blouse",
-      img: "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Tissue Silk Saree", "Zari Border & Blouse Piece", "#f8e8d8", "#edd2b9", "#7c2d36")
     },
     {
       id: 2,
@@ -28,7 +45,7 @@
       ],
       desc: "Breathable cotton-silk straight kurta with contrast dupatta.",
       fabric: "Handloom Chanderi Silk Cotton • Cotton Lining Included",
-      img: "https://images.pexels.com/photos/1457983/pexels-photo-1457983.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Handblock Kurti Set", "Straight Kurta & Dupatta", "#e6efe4", "#cfe0cc", "#3f5e45")
     },
     {
       id: 3,
@@ -43,7 +60,7 @@
       ],
       desc: "Custom-fitted bridal embroidery work tailored to your measurements.",
       fabric: "Raw Silk Base • Handcrafted Zardosi, Beads & Thread Work",
-      img: "https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Aari & Maggam Blouse", "Custom Bridal Embroidery", "#fae3e8", "#f0c7d1", "#8c1d34")
     },
     {
       id: 4,
@@ -57,7 +74,7 @@
       ],
       desc: "Lightweight festive suit set with delicate floral weaving.",
       fabric: "Sheer Silk Organza • Scalloped Zari Border",
-      img: "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Organza Festive Set", "Floral Weave & Zari Border", "#f5e9df", "#e7d2c2", "#9c5a3c")
     },
     {
       id: 5,
@@ -71,7 +88,7 @@
       ],
       desc: "Soft flared daily wear with side pocket detailing.",
       fabric: "100% Pure Jaipur Mulmul Cotton • Pre-washed & Soft",
-      img: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Mulmul Floral Anarkali", "Soft Cotton • Everyday Wear", "#e3eef5", "#cbe0ee", "#345d7a")
     },
     {
       id: 6,
@@ -85,7 +102,7 @@
       ],
       desc: "Made-to-order festive lehenga with personalized blouse design.",
       fabric: "Tussar & Georgette Options • Can-can & Custom Fit Included",
-      img: "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=700"
+      img: makeOutfitArtwork("Festive Lehenga Styling", "Custom Fit & Blouse Design", "#f3e4ec", "#e4c8d8", "#6a2438")
     }
   ];
 
@@ -124,6 +141,7 @@
   }
 
   function showToast(text) {
+    if (!toastEl) return;
     toastEl.textContent = text;
     toastEl.classList.add("show");
     setTimeout(function () {
@@ -132,6 +150,7 @@
   }
 
   function updateEstimator() {
+    if (!estStyle || !estSpeed) return;
     const total = Number(estStyle.value) + Number(estSpeed.value);
     document.getElementById("estTotalText").textContent = formatINR(total);
   }
@@ -178,7 +197,6 @@
           '<div class="card">' +
             "<div>" +
               '<div class="img-wrap" data-action="quick" data-id="' + p.id + '">' +
-                '<span class="img-fallback-label">' + p.label + "</span>" +
                 '<img src="' + p.img + '" alt="' + p.name + '" />' +
                 '<span class="quick-pill">Quick View</span>' +
               "</div>" +
@@ -209,19 +227,15 @@
         );
       })
       .join("");
-
-    grid.querySelectorAll("img").forEach(function (img) {
-      img.addEventListener("error", function () {
-        this.style.display = "none";
-      });
-    });
   }
 
   function openQuickModal(id) {
     const p = products.find(function (item) { return item.id === id; });
     if (!p) return;
+    const sizeEl = document.getElementById("size-" + id);
+    const chosenSize = sizeEl ? sizeEl.value : "M";
     document.getElementById("qvImg").src = p.img;
-    document.getElementById("qvTag").textContent = p.category + " • " + selectedColors[p.id];
+    document.getElementById("qvTag").textContent = p.category + " • " + selectedColors[p.id] + " • " + chosenSize;
     document.getElementById("qvTitle").textContent = p.name;
     document.getElementById("qvDesc").textContent = p.desc;
     document.getElementById("qvFabric").innerHTML = "<strong>Fabric &amp; Care:</strong> " + p.fabric;
@@ -346,8 +360,8 @@
 
   searchInput.addEventListener("input", applyFilters);
   sortSelect.addEventListener("change", applyFilters);
-  estStyle.addEventListener("change", updateEstimator);
-  estSpeed.addEventListener("change", updateEstimator);
+  if (estStyle) estStyle.addEventListener("change", updateEstimator);
+  if (estSpeed) estSpeed.addEventListener("change", updateEstimator);
 
   document.getElementById("openCartBtn").addEventListener("click", function () {
     drawerBackdrop.classList.add("open");
@@ -383,15 +397,16 @@
   document.getElementById("bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
     const name = document.getElementById("custName").value.trim();
-    const styleText = estStyle.options[estStyle.selectedIndex].text;
-    const estTotal = document.getElementById("estTotalText").textContent;
+    const styleText = estStyle ? estStyle.options[estStyle.selectedIndex].text : "Custom Outfit";
+    const estTotal = document.getElementById("estTotalText") ? document.getElementById("estTotalText").textContent : "";
     document.getElementById("bookingStatus").textContent =
-      "Thank you, " + name + "! Booking request received for " + styleText + " (Est. " + estTotal + "). We will confirm on WhatsApp shortly.";
+      "Thank you, " + name + "! Booking request received for " + styleText + (estTotal ? " (Est. " + estTotal + ")" : "") + ". We will confirm on WhatsApp shortly.";
     e.target.reset();
+    updateEstimator();
   });
 
   updateEstimator();
   applyFilters();
   updateCartUI();
 })();
-    
+      
