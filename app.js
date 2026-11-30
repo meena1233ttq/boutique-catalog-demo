@@ -1,108 +1,239 @@
 (function () {
-  function makeOutfitArtwork(title, subtitle, bg1, bg2, accent) {
-    const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0%" stop-color="' + bg1 + '"/>' +
-      '<stop offset="100%" stop-color="' + bg2 + '"/>' +
-      '</linearGradient></defs>' +
-      '<rect width="600" height="420" fill="url(#g)"/>' +
-      '<circle cx="300" cy="155" r="88" fill="none" stroke="' + accent + '" stroke-width="3" opacity="0.45"/>' +
-      '<path d="M235 125 L365 125 L395 190 L355 205 L345 170 L345 315 L255 315 L255 170 L245 205 L205 190 Z" fill="' + accent + '" opacity="0.88"/>' +
-      '<path d="M255 235 Q300 265 345 235" fill="none" stroke="#fff7ed" stroke-width="4" stroke-dasharray="7 5"/>' +
-      '<text x="300" y="356" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#2b211e">' + title + '</text>' +
-      '<text x="300" y="384" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#5c4b45">' + subtitle + '</text>' +
-      '</svg>';
-    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-  }
-
   const products = [
     {
       id: 1,
-      name: "Kanchipuram Tissue Silk Saree",
+      name: "Kanchipuram Heritage Silk Saree",
       category: "silk",
       price: 6490,
-      label: "SILK",
       colors: [
+        { name: "Emerald & Coral", hex: "#2f6b4f" },
         { name: "Temple Gold", hex: "#d4af37" },
-        { name: "Bridal Maroon", hex: "#7c2d36" },
-        { name: "Emerald Green", hex: "#1f6e43" }
+        { name: "Bridal Maroon", hex: "#7c2d36" }
       ],
-      desc: "Handwoven zari border with matching unstitched blouse piece.",
-      fabric: "Pure Mulberry & Tissue Silk • Dry Clean Only • 6.2m with Blouse",
-      img: makeOutfitArtwork("Tissue Silk Saree", "Zari Border & Blouse Piece", "#f8e8d8", "#edd2b9", "#7c2d36")
+      desc: "Handwoven silk saree with rich zari border and contrast blouse styling.",
+      fabric: "Pure Silk Blend • Dry Clean Only • 6.2m with Blouse Piece",
+      img: "images/Silk1.jpeg"
     },
     {
       id: 2,
-      name: "Chanderi Handblock Kurti Set",
-      category: "kurti",
-      price: 1850,
-      label: "KURTI",
+      name: "Pastel Zari Tissue Silk Saree",
+      category: "silk",
+      price: 4950,
       colors: [
-        { name: "Sage Olive", hex: "#6f826a" },
-        { name: "Rose Blush", hex: "#c97b84" },
-        { name: "Indigo Blue", hex: "#2d4263" }
+        { name: "Ivory Gold", hex: "#e3cfa8" },
+        { name: "Peach Sand", hex: "#dfb093" }
       ],
-      desc: "Breathable cotton-silk straight kurta with contrast dupatta.",
-      fabric: "Handloom Chanderi Silk Cotton • Cotton Lining Included",
-      img: makeOutfitArtwork("Handblock Kurti Set", "Straight Kurta & Dupatta", "#e6efe4", "#cfe0cc", "#3f5e45")
+      desc: "Delicate festive weave paired with traditional bangle and jewelry styling.",
+      fabric: "Tissue Silk • Zari Accent Border • Dry Clean Recommended",
+      img: "images/Silk2.jpeg"
     },
     {
       id: 3,
-      name: "Bridal Maggam & Aari Blouse",
-      category: "bridal",
-      price: 3200,
-      label: "BRIDAL",
+      name: "Royal Wine Silk Drape Saree",
+      category: "silk",
+      price: 5890,
       colors: [
-        { name: "Crimson Red", hex: "#9b2226" },
-        { name: "Peacock Teal", hex: "#1b5e63" },
-        { name: "Antique Gold", hex: "#b88958" }
+        { name: "Wine Berry", hex: "#6a2438" },
+        { name: "Rose Blush", hex: "#c97b84" }
       ],
-      desc: "Custom-fitted bridal embroidery work tailored to your measurements.",
-      fabric: "Raw Silk Base • Handcrafted Zardosi, Beads & Thread Work",
-      img: makeOutfitArtwork("Aari & Maggam Blouse", "Custom Bridal Embroidery", "#fae3e8", "#f0c7d1", "#8c1d34")
+      desc: "Graceful festive silk saree with subtle sheen for receptions and family events.",
+      fabric: "Soft Silk • Lightweight Drape • Unstitched Blouse Included",
+      img: "images/Silk3.jpeg"
     },
     {
       id: 4,
-      name: "Banarasi Organza Festive Dupatta Set",
+      name: "Classic Festive Silk Saree",
       category: "silk",
-      price: 2790,
-      label: "FESTIVE",
+      price: 6150,
       colors: [
-        { name: "Peach Sand", hex: "#dfb093" },
-        { name: "Lavender Mist", hex: "#9d8bb8" }
+        { name: "Forest & Rust", hex: "#355e49" },
+        { name: "Temple Gold", hex: "#d4af37" }
       ],
-      desc: "Lightweight festive suit set with delicate floral weaving.",
-      fabric: "Sheer Silk Organza • Scalloped Zari Border",
-      img: makeOutfitArtwork("Organza Festive Set", "Floral Weave & Zari Border", "#f5e9df", "#e7d2c2", "#9c5a3c")
+      desc: "Traditional silk saree designed for auspicious celebrations and festive gatherings.",
+      fabric: "Handloom Silk • Rich Pallu & Border • Blouse Piece Included",
+      img: "images/Silk4.jpeg"
     },
     {
       id: 5,
-      name: "Mulmul Everyday Floral Anarkali",
+      name: "Indigo Woven Ethnic Kurti",
       category: "kurti",
-      price: 1490,
-      label: "DAILY",
+      price: 1650,
       colors: [
-        { name: "Powder Blue", hex: "#7ba0b8" },
-        { name: "Mustard Ochre", hex: "#c88d32" }
+        { name: "Indigo Blue", hex: "#2d4263" },
+        { name: "Sage Olive", hex: "#6f826a" }
       ],
-      desc: "Soft flared daily wear with side pocket detailing.",
-      fabric: "100% Pure Jaipur Mulmul Cotton • Pre-washed & Soft",
-      img: makeOutfitArtwork("Mulmul Floral Anarkali", "Soft Cotton • Everyday Wear", "#e3eef5", "#cbe0ee", "#345d7a")
+      desc: "Comfortable everyday and office ethnic kurti with clean straight silhouette.",
+      fabric: "Breathable Cotton Blend • Soft Inner Finish",
+      img: "images/Kurti1.jpeg"
     },
     {
       id: 6,
-      name: "Custom Lehenga & Blouse Styling",
-      category: "bridal",
-      price: 5500,
-      label: "CUSTOM",
+      name: "Mint Pastel Straight Kurti Set",
+      category: "kurti",
+      price: 1790,
       colors: [
-        { name: "Wine Berry", hex: "#6a2438" },
+        { name: "Mint Sage", hex: "#94b5a3" },
         { name: "Champagne", hex: "#d6bea2" }
       ],
-      desc: "Made-to-order festive lehenga with personalized blouse design.",
-      fabric: "Tussar & Georgette Options • Can-can & Custom Fit Included",
-      img: makeOutfitArtwork("Festive Lehenga Styling", "Custom Fit & Blouse Design", "#f3e4ec", "#e4c8d8", "#6a2438")
+      desc: "Fresh daytime kurti ideal for family gatherings, college, and festive mornings.",
+      fabric: "Cotton Silk • Easy Care • Comfortable Fit",
+      img: "images/Kurti2.jpeg"
+    },
+    {
+      id: 7,
+      name: "Ivory Classic Ethnic Kurti",
+      category: "kurti",
+      price: 1590,
+      colors: [
+        { name: "Pearl Ivory", hex: "#ebe4d8" },
+        { name: "Mustard Ochre", hex: "#c88d32" }
+      ],
+      desc: "Timeless light-toned kurti that pairs easily with contrasting dupattas.",
+      fabric: "Soft Cotton • Breathable Weave • All-Day Comfort",
+      img: "images/Kurti3.jpeg"
+    },
+    {
+      id: 8,
+      name: "Festive Printed Heritage Kurti",
+      category: "kurti",
+      price: 1850,
+      colors: [
+        { name: "Crimson & Charcoal", hex: "#8c2732" },
+        { name: "Peacock Teal", hex: "#1b5e63" }
+      ],
+      desc: "Vibrant patterned kurti tailored for effortless festive and casual styling.",
+      fabric: "Handloom-Inspired Cotton • Colorfast Print",
+      img: "images/Kurti4.jpeg"
+    },
+    {
+      id: 9,
+      name: "Plum Motif Festive Kurti",
+      category: "kurti",
+      price: 1950,
+      colors: [
+        { name: "Deep Plum", hex: "#5a2a4c" },
+        { name: "Lavender Mist", hex: "#9d8bb8" }
+      ],
+      desc: "Rich motif kurti with tailored neckline for evening outings and celebrations.",
+      fabric: "Soft Cotton Silk • Tailored Silhouette",
+      img: "images/Kurti5.jpeg"
+    },
+    {
+      id: 10,
+      name: "Bridal Heritage Silk Ensemble",
+      category: "bridal",
+      price: 15200,
+      colors: [
+        { name: "Bridal Maroon", hex: "#7c2d36" },
+        { name: "Antique Gold", hex: "#b88958" }
+      ],
+      desc: "Signature bridal ensemble crafted for wedding ceremonies and grand receptions.",
+      fabric: "Heavy Bridal Silk • Custom Blouse & Fitting Support",
+      img: "images/Bridal1.jpeg"
+    },
+    {
+      id: 11,
+      name: "Royal Violet Bridal Look",
+      category: "bridal",
+      price: 12800,
+      colors: [
+        { name: "Royal Violet", hex: "#542e63" },
+        { name: "Bridal Maroon", hex: "#7c2d36" }
+      ],
+      desc: "Statement bridal attire crafted for wedding ceremonies and evening functions.",
+      fabric: "Heavy Silk • Custom Measurements Available",
+      img: "images/Bridal2.jpeg"
+    },
+    {
+      id: 12,
+      name: "Bridal Crimson & Gold Ensemble",
+      category: "bridal",
+      price: 14500,
+      colors: [
+        { name: "Crimson Red", hex: "#9b2226" },
+        { name: "Antique Gold", hex: "#b88958" }
+      ],
+      desc: "Traditional bridal look with rich gold jewelry styling and festive detailing.",
+      fabric: "Bridal Silk • Custom Blouse & Fitting Support",
+      img: "images/Bridal3.jpeg"
+    },
+    {
+      id: 13,
+      name: "Festive Coral Bridal Outfit",
+      category: "bridal",
+      price: 11200,
+      colors: [
+        { name: "Coral Vermilion", hex: "#c94c38" },
+        { name: "Temple Gold", hex: "#d4af37" }
+      ],
+      desc: "Bright celebratory bridal styling ideal for muhurtham, mehendi, or sangeet.",
+      fabric: "Silk & Embroidered Detailing • Custom Tailoring",
+      img: "images/Bridal4.jpeg"
+    },
+    {
+      id: 14,
+      name: "Custom Festive Lehenga Set",
+      category: "lehenga",
+      price: 8900,
+      colors: [
+        { name: "Wine Berry", hex: "#6a2438" },
+        { name: "Antique Gold", hex: "#b88958" }
+      ],
+      desc: "Festive lehenga set with personalized blouse and dupatta styling options.",
+      fabric: "Silk & Embroidered Work • Custom Fit Available",
+      img: "images/Lehanga1.jpeg"
+    },
+    {
+      id: 15,
+      name: "Embroidered Bridal Lehenga",
+      category: "lehenga",
+      price: 11900,
+      colors: [
+        { name: "Rosewood & Gold", hex: "#7d3848" },
+        { name: "Champagne", hex: "#d6bea2" }
+      ],
+      desc: "Detailed lehenga set suited for sangeet, engagement, and festive evenings.",
+      fabric: "Silk & Threadwork • Custom Tailoring Option",
+      img: "images/Lehanga2.jpeg"
+    },
+    {
+      id: 16,
+      name: "Crimson Grand Lehenga Choli",
+      category: "lehenga",
+      price: 13500,
+      colors: [
+        { name: "Crimson Red", hex: "#9b2226" },
+        { name: "Temple Gold", hex: "#d4af37" }
+      ],
+      desc: "Rich crimson lehenga ensemble with statement drape and festive finish.",
+      fabric: "Bridal Silk Blend • Custom Measurements",
+      img: "images/Lehanga3.jpeg"
+    },
+    {
+      id: 17,
+      name: "Ivory Gold Festive Lehenga",
+      category: "lehenga",
+      price: 9800,
+      colors: [
+        { name: "Ivory Gold", hex: "#e3cfa8" },
+        { name: "Champagne", hex: "#d6bea2" }
+      ],
+      desc: "Elegant light-toned lehenga with subtle shimmer for daytime or reception events.",
+      fabric: "Georgette & Silk Mix • Custom Fit Available",
+      img: "images/Lehanga4.jpeg"
+    },
+    {
+      id: 18,
+      name: "Designer Blouse & Lehenga Pair",
+      category: "lehenga",
+      price: 10400,
+      colors: [
+        { name: "Deep Maroon", hex: "#641e28" },
+        { name: "Antique Gold", hex: "#b88958" }
+      ],
+      desc: "Tailored blouse and lehenga styling designed for wedding celebrations.",
+      fabric: "Embroidered Silk • Custom Neck & Sleeve Fit",
+      img: "images/Lehanga5.jpeg"
     }
   ];
 
@@ -163,7 +294,8 @@
       const matchCat = currentCategory === "all" || p.category === currentCategory;
       const matchText =
         p.name.toLowerCase().indexOf(query) !== -1 ||
-        p.desc.toLowerCase().indexOf(query) !== -1;
+        p.desc.toLowerCase().indexOf(query) !== -1 ||
+        p.category.toLowerCase().indexOf(query) !== -1;
       return matchCat && matchText;
     });
 
@@ -197,7 +329,7 @@
           '<div class="card">' +
             "<div>" +
               '<div class="img-wrap" data-action="quick" data-id="' + p.id + '">' +
-                '<img src="' + p.img + '" alt="' + p.name + '" />' +
+                '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.style.opacity=0.25" />' +
                 '<span class="quick-pill">Quick View</span>' +
               "</div>" +
               '<div class="card-body">' +
